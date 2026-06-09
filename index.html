@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Report</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- weather Report  -->
+    <header>
+        <h1>Weather Dashboard</h1>
+    </header>
+
+    <!-- search area -->
+     <section class="search-section">
+        <div class="search-box">
+            <input type="text" id="city-input" placeholder="Enter city...">
+            <button>Search</button>
+        </div>
+        <!-- search History -->
+         <div class="history">
+            <ul id="history-list"></ul>
+            <!-- History button generated from js -->
+         </div>
+     </section>
+
+     <!-- current weather -->
+      <section class="current-weather">
+        <div id="weather-card">
+            <h2>City Name</h2>
+            <div class="temperature"></div>
+            <div class="weather-icon"></div>
+            <div class="details"></div>
+        </div>
+      </section>
+      <!-- 5- day weather forecast -->
+       <section class="forecast">
+        <h2>5-days weather Forecast</h2>
+        <div class="forecast-container">
+            <!-- forecast cards inserted by js -->
+            
+        </div>
+
+       </section>
+       <script src="storage.js"></script>
+       <script src="weather.js"></script>
+    <script src="apps.js"></script>
+    
+    
+</body>
+</html>
+
+
+    

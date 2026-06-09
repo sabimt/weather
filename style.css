@@ -1,0 +1,195 @@
+/* ==========================================
+   1. RESET & BASE STYLES
+   ========================================== */
+   *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #AEADF0;
+    min-height: 100vh;
+    padding: 20px;
+    /* CHANGED: Softened base color for secondary text elements globally */
+    color: #1a202c; 
+}
+
+header{
+    text-align: center;
+    margin-bottom: 30px; /* CHANGED: Increased from 20px to give header more breathing room */
+}
+
+h1{
+    color: darkblue;
+    font-size: 2.2rem; /* CHANGED: Bumped up size slightly for main branding header */
+    font-weight: 700;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 8px;
+}
+
+/* ==========================================
+   2. SEARCH & HISTORY SECTION
+   ========================================== */
+.search-section{
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px 20px; /* CHANGED: Added horizontal padding to look cleaner inside rounded pills */
+    font-size: 1rem;
+    background-color: #D8DCFF;
+    border-radius: 2rem;
+    border: 1px solid rgba(0,0,0,0.1); /* ADDED: Soft border so the input field doesn't look flat */
+    outline: none;
+}
+
+.search-box button {
+    padding: 10px 25px;
+    cursor: pointer;
+    background-color: #D8DCFF;
+    border-radius: 2rem;
+    border: 1px solid rgba(0,0,0,0.1); /* ADDED: Matching border to match the input */
+    font-weight: 600;
+    color: darkblue; /* ADDED: Standardized color contrast with h1 */
+    transition: background 0.2s ease;
+}
+
+.search-box button:hover {
+    background-color: #c5cbff; /* ADDED: Slight feedback response when user hovers search */
+}
+
+/* History List Container */
+ul {
+    list-style-type: none; 
+    padding: 0;
+    margin: 20px 0 0 0; /* CHANGED: Fine-tuned margins to space history neatly below search */
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 8px; 
+}
+
+/* Individual history items */
+ul li button, 
+ul li a { 
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.7); 
+    color: #2c3e50; 
+    padding: 8px 16px; /* CHANGED: Increased internal button padding for better hit-box spacing */
+    border-radius: 20px; 
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 0.9rem;
+    font-weight: 500; /* ADDED: Gives names a bit more presence */
+    text-transform: capitalize; 
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+}
+
+ul li button:hover, 
+ul li a:hover {
+    background-color: #ffffff; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px); 
+}
+
+ul li button:active,
+ul li a:active {
+    transform: translateY(0); 
+}
+
+/* ==========================================
+   3. CURRENT WEATHER SECTION
+   ========================================== */
+.current-weather {
+    max-width: 800px;
+    margin: 40px auto 30px; /* CHANGED: Increased top margin to separate dynamically generated block from history buttons */
+}
+
+/* CHANGED: Cleaned up targets specifically targeting the City Name typography header */
+.current-weather h2 { 
+    font-size: 2rem; /* CHANGED: Upgraded size to look bolder and prominent */
+    color: darkblue; /* CHANGED: Shifted to darkblue to establish visual hierarchy matching your title */
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.temperature{
+    font-size: 2.5rem; /* CHANGED: Made larger so the main metric pops out instantly */
+    font-weight: 700; /* ADDED: Bolder font weight */
+    margin-bottom: 15px;
+    color: #1a202c;
+}
+
+.details{
+    font-size: 1.1rem; /* ADDED: Sized up reading labels for metrics */
+    line-height: 2; /* CHANGED: Increased slightly for readability */
+    color: #2d3748;
+}
+
+/* ==========================================
+   4. FORECAST SECTION
+   ========================================== */
+.forecast {
+    max-width: 1000px;
+    margin: 40px auto 0; /* CHANGED: Added top gap to explicitly push forecast down from current stats */
+}
+
+/* CHANGED: Explicitly target the 5-days forecast header text to stop global h2 override errors */
+.forecast h2 { 
+    font-size: 1.6rem;
+    color: darkblue; /* CHANGED: Set color to darkblue for UI consistency across primary headers */
+    margin-bottom: 20px; 
+    font-weight: 700;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1); /* CHANGED: Darkened divider opacity slightly for visibility on the dashboard */
+    padding-bottom: 8px;
+    display: block; /* CHANGED: Adjusted to block width so alignment frames the multi-card layout flawlessly */
+}
+
+.forecast-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.forecast-card {
+    background: white;
+    padding: 20px 15px; /* CHANGED: Added vertical balance */
+    text-align: center;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* ADDED: Soft shadow so individual forecast cards lift off the purple canvas background */
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* ADDED: Setup animations for smooth interface response */
+}
+
+/* ADDED: Hover effects for individual layout blocks */
+.forecast-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================
+   5. RESPONSIVE DESIGN (MOBILE FIXES)
+   ========================================== */
+@media (max-width: 768px){
+    .search-box{
+        flex-direction: column;
+    }
+
+    .search-box button{
+        width: 100%;
+    }
+    
+    .current-weather h2 {
+        font-size: 1.75rem; /* ADDED: Keeps city labels naturally scaled to fit smaller devices */
+    }
+}
